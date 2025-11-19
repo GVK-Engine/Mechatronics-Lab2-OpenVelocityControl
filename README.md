@@ -1,4 +1,4 @@
-# Mechatronics-Lab2-OpenVelocityControl
+# Mechatronics-OpenVelocityControl
 Arduino UNO Open Loop Motor Velocity Control | Mechatronics Lab 2
 # ⚙️ Mechatronics Lab 2 – Open Velocity Control of a DC Motor (Arduino UNO)
 **Course:** Mechatronics Systems Laboratory  
