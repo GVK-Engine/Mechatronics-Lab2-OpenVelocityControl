@@ -1,69 +1,13 @@
-# Mechatronics-OpenVelocityControl
-Arduino UNO Open Loop Motor Velocity Control | Mechatronics Lab 2
-# ⚙️ Mechatronics Lab 2 – Open Velocity Control of a DC Motor (Arduino UNO)
-**Course:** Mechatronics Systems Laboratory  
-**Author:** Vamshikrishna Gadde
-**Institution:** Arizona State University  
+# Open-Loop DC Motor Speed Control with PWM
 
-![Arduino UNO](https://img.shields.io/badge/Hardware-Arduino_UNO-blue)
-![Motor](https://img.shields.io/badge/Motor-DC_Motor-red)
-![Control](https://img.shields.io/badge/Control-Open_Loop-yellow)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
+A DC motor driven from an Arduino UNO with no speed sensor and no feedback. Duty cycle goes up in steps and comes back down, and the motor speed follows it. It is the baseline that every closed-loop controller afterwards gets compared against.
 
----
+## How it works
 
-## 📘 Overview
-This experiment demonstrates **open-loop velocity control of a DC motor** using **PWM (Pulse Width Modulation)** from an Arduino UNO.  
-The lab observes how different duty-cycle levels affect the **speed**, without using any feedback (sensorless control).
-
-Report Source: **Mechatronics LAB2 G15**  
-📄 (see `report/Mechatronics_LAB2_G15.pdf`)  
-
----
-
-## 🧩 Repository Structure
-```
-Mechatronics-Lab2-OpenVelocityControl/
-├── report/
-│   └── Mechatronics_LAB2_G15.pdf
-├── code/
-│   └── motor_open_loop_control.ino
-├── results/
-│   ├── wiring_diagram.png
-│   ├── motor_setup_photo.jpg
-│   └── rpm_graph.png
-└── README.md
-```
-
----
-
-## 🔧 Hardware Used
-| Component | Description |
-|----------|-------------|
-| **Arduino UNO R3** | Microcontroller |
-| **L298N / L293D Motor Driver** | Motor control interface |
-| **DC Motor** | Load |
-| **Breadboard & Jumpers** | Circuit wiring |
-| **External Power Supply** | 6–12V motor power |
-
----
-
-## ⚙️ Circuit Description
-- Arduino pin **9 → PWM → Motor Driver Input**  
-- Motor Driver → DC Motor  
-- External power for motor  
-- Common ground between Arduino & driver  
-
-(Upload your wiring diagram under `results/` — optional)
-
----
-
-## 🧠 Arduino Code
-(Stored in `code/motor_open_loop_control.ino`)
+Pin 9 puts out a PWM signal into a motor driver. The driver switches the motor's own supply, and the Arduino shares a ground with it. A sketch sweeps the duty cycle from 0 to 255 in steps of 5, then back down, with 100 ms at each step.
 
 ```cpp
 int motorPin = 9;
-int duty = 0;
 
 void setup() {
   Serial.begin(9600);
@@ -71,46 +15,30 @@ void setup() {
 }
 
 void loop() {
-  for (duty = 0; duty <= 255; duty += 5) {
+  for (int duty = 0; duty <= 255; duty += 5) {
     analogWrite(motorPin, duty);
     delay(100);
   }
-  for (duty = 255; duty >= 0; duty -= 5) {
+  for (int duty = 255; duty >= 0; duty -= 5) {
     analogWrite(motorPin, duty);
     delay(100);
   }
 }
 ```
 
----
+## What it showed
 
-## 🎥 Video Demonstration
-- **Experiment Video:**  
-  https://drive.google.com/file/d/1_HNUQRvHHsRmJ2bg3dkZINVON3sQ3xko/view?usp=sharing
+- Speed rises smoothly with duty cycle.
+- Nothing checks the result, so the same duty cycle gives a different speed once the load or supply voltage changes. That is the argument for feedback.
 
----
+## Hardware
 
-## 📊 Observations
-- Motor speed increases smoothly as PWM duty increases.
-- No feedback → speed can vary under load.
-- Useful for understanding basic **actuation principles** and **non-feedback control**.
+Arduino UNO R3, an L298N or L293D motor driver, a DC motor, and a 6 to 12 V external supply.
 
----
+## Demonstration
 
-## 🧩 Applications
-- Introductory motor control  
-- Speed control without sensors  
-- Foundational concept for **closed-loop PID control** in future labs
+[Experiment video](https://drive.google.com/file/d/1_HNUQRvHHsRmJ2bg3dkZINVON3sQ3xko/view?usp=sharing)
 
----
+## Author
 
-## 👤 Author
-**Vamshikrishna Gadde**  
-📧 vgadde5@asu.edu  
-🔗 LinkedIn: https://www.linkedin.com/in/vamshikrishna-gadde9999/  
-💻 GitHub: https://github.com/GVK-Engine  
-
----
-
-## 🪪 License
-MIT License – free for educational use.
+Vamshikrishna Gadde, Arizona State University. [GitHub](https://github.com/GVK-Engine)
